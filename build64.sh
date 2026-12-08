@@ -24,8 +24,6 @@ CRT="msvcrt"
 SUF="_ms"
 fi
 
-patch -p1 -i ../0001-crt-delayimp-Make-an-IAT-entry-writeable-before-modi.patch
-
 pushd mingw-w64-headers
 mkdir build
 pushd build
@@ -47,12 +45,12 @@ ARCH=skylake
 ONAME=
 TUNEFLAGS=
 if [ "$1" = "legacy" ]; then
-ARCH=westmere
+ARCH=sandybridge
 ONAME=-legacy
 elif [ "$1" = "broadwell" ]; then
 ARCH=broadwell
 ONAME=-broadwell
-TUNEFLAGS=" -mtune=icelake-client"
+TUNEFLAGS=
 fi
 
 export CFLAGS="-Wa,-O2 -march=$ARCH${TUNEFLAGS} @${SDIR}/f.txt -isystem $SDIR/hdr/include -I$SDIR/boot/include -L$SDIR/boot/lib -L$SDIR/boot/lib64"
